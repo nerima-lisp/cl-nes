@@ -1,6 +1,6 @@
 (in-package #:cl-user)
 
-;;;; Measurement rule (docs/src/benchmarks.md, "Emulator frame time"):
+;;;; Measurement rule (docs/src/benchmarks.org, "Emulator frame time"):
 ;;;; warmup >= 2, samples >= 10, median/min/max reported together.
 ;;;; (sb-ext:gc :full t) runs outside every measured region here.
 ;;;; nes-run-frame/k is the dominant-input entry point (frame count decides

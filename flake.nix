@@ -8,9 +8,18 @@
     # entire required-output table (packages, checks.default,
     # checks.formatting, checks.docs, apps.test, apps.default, devShells,
     # formatter, overlays.default) so none of it drifts from the other
-    # nerima-lisp repositories. See PACKAGE_STANDARD.md, "flake.nix の書き方".
+    # nerima-lisp repositories. See PACKAGE_STANDARD.org, "flake.nix の書き方".
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/v0.6.1";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+      # The preset carries its own orgsite pin; following this repository's
+      # input keeps one orgsite subtree in flake.lock instead of two.
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    # The site renderer. `docs.orgsite` below hands its package to the preset.
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -23,7 +32,7 @@
 
     # Runtime dependency (L1, depth 0): cartridge ROM file reads
     # (host-kit:read-file-octets). See cl-nes.asd's :depends-on comment and
-    # DEPENDENCY_POLICY.md's 3-checkpoint record for why this repository no
+    # DEPENDENCY_POLICY.org's 3-checkpoint record for why this repository no
     # longer claims to be dependency-free.
     cl-host-kit = {
       url = "github:nerima-lisp/cl-host-kit/v0.3.1";
@@ -79,6 +88,7 @@
       self,
       nixpkgs,
       cl-nix-forge,
+      orgsite,
       cl-weave,
       cl-host-kit,
       cl-cli,
@@ -171,6 +181,7 @@
       killAfterSeconds = timeoutGraceSeconds;
 
       docs.root = ./docs;
+      docs.orgsite = orgsite;
 
       treefmt.evalModule = treefmt-nix.lib.evalModule;
 

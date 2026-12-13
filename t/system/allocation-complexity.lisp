@@ -62,7 +62,7 @@ explicit."
             baseline rendered ppu-scratch-exception)
     (format t "allocation frame generation: baseline ~,3F s rendered ~,3F s~%"
             baseline-seconds rendered-seconds)
-    ;; The baseline follows docs/src/benchmarks.md.  The dot renderer keeps
+    ;; The baseline follows docs/src/benchmarks.org.  The dot renderer keeps
     ;; its state in the PPU pipeline and allocates no legacy frame scratch.
     (expect (<= rendered
                 (+ baseline (* frame-count ppu-scratch-exception)))
