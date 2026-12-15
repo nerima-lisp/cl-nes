@@ -26,7 +26,7 @@
     # Test-only (L0): only cl-nes/test loads it. Pulled through
     # lispCheckDependencies below, never lispDependencies.
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.4.0";
+      url = "github:nerima-lisp/cl-weave/v1.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -45,7 +45,7 @@
     };
 
     cl-cli = {
-      url = "github:nerima-lisp/cl-cli/v1.4.0";
+      url = "github:nerima-lisp/cl-cli/v1.5.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -53,7 +53,7 @@
     # refactoring input for `paredit inspect check`, never linked into the
     # Lisp image.
     paredit-cli = {
-      url = "github:nerima-lisp/paredit-cli/v1.6.3";
+      url = "github:nerima-lisp/paredit-cli/v1.7.5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
